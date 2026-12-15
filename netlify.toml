@@ -1,0 +1,6 @@
+[build]
+  command = "npm run build && mkdir -p public"
+  publish = "public"
+
+[build.environment]
+  NPM_FLAGS = "--include=dev"
