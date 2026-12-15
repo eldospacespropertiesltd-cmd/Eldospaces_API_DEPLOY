@@ -17,7 +17,7 @@ describe('config validation', () => {
     expect(loadConfig({ NODE_ENV: 'development', MONGODB_URI: 'mongodb://x', UNIFLOW_BASE_URL: 'https://uniflow.test/' } as any).uniflow.baseUrl).toBe('https://uniflow.test');
   });
   it('defaults the email logo to the frontend asset and allows an override', () => {
-    expect(loadConfig({ NODE_ENV: 'development', MONGODB_URI: 'mongodb://x' } as any).email.logoUrl).toBe('http://localhost:5173/assets/LOGO%20WHITE.png');
+    expect(loadConfig({ NODE_ENV: 'development', MONGODB_URI: 'mongodb://x' } as any).email.logoUrl).toBe('http://localhost:3000/assets/LOGO%20WHITE.png');
     expect(loadConfig({ NODE_ENV: 'development', MONGODB_URI: 'mongodb://x', EMAIL_LOGO_URL: 'https://cdn.test/logo.png' } as any).email.logoUrl).toBe('https://cdn.test/logo.png');
   });
   it('rejects non-https origins in production', () => expect(() => loadConfig({ ...prodEnv, ALLOWED_ORIGINS: 'http://evil.test' })).toThrow(/https/));

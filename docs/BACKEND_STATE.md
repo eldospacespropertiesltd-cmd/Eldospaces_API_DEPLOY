@@ -56,7 +56,7 @@ Configured in `api/src/app.module.ts` and `api/src/main.ts` (Swagger UI enabled 
 - **Empty:** `GOOGLE_CLIENT_ID`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (Google Sign-In and live Cloudinary uploads are unconfigured/untested).
 
 ### Security & Pre-Launch Gaps
-1. **Tracked credentials in Git:** `api/.env.example` (lines 39–40) contains leftover database credentials, and both `api/.env.example` and `api/atlas-credentials.env` are tracked in Git (`066331b initial commit`).
+1. **Tracked credentials in Git:** credential-like values have been removed from `api/.env.example`; `api/atlas-credentials.env` remains tracked and must be removed from Git and rotated. Existing Git history may still contain previously committed credentials.
 2. **Untested external integrations:** No live calls verified against MongoDB Atlas (via e2e), Resend, Cloudinary, or Google Sign-In.
 3. **Production readiness (`api/docs/SECURITY_AND_DEPLOYMENT_CHECKLIST.md`):** No linter/formatter configured, rate limiting is in-memory per instance, and owner deployment steps (Atlas cluster/allow-list, index build, superadmin DB bootstrap, scheduled verification purge, backups) are incomplete.
 

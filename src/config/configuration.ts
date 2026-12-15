@@ -22,7 +22,7 @@ export interface AppConfig {
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const nodeEnv = (env.NODE_ENV ?? 'development') as AppConfig['nodeEnv'];
   const isProd = nodeEnv === 'production';
-  const frontendUrl = env.FRONTEND_URL ?? 'http://localhost:5173';
+  const frontendUrl = env.FRONTEND_URL ?? 'http://localhost:3000';
   const allowedOrigins = (env.ALLOWED_ORIGINS ?? frontendUrl)
     .split(',')
     .map((s) => s.trim())
@@ -31,7 +31,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const cfg: AppConfig = {
     nodeEnv,
     isProd,
-    port: parseInt(env.PORT ?? '3000', 10),
+    port: parseInt(env.PORT ?? '4000', 10),
     apiPrefix: env.API_PREFIX ?? 'api/v1',
     mongodbUri: env.MONGODB_URI ?? '',
     frontendUrl,

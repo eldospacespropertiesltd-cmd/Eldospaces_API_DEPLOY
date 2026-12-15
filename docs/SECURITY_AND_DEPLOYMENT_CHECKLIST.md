@@ -3,6 +3,11 @@
 Tick each item yourself before go-live. "Code" = implemented in this repo (code-reviewed; DB-backed behaviour still needs the e2e run, see STATUS.md). "Owner" = action only you can take.
 
 ## Before first production deploy
+- [ ] **Owner** Create the Render API service from `render.yaml`; set the prompted secrets/config values in Render, and configure the Netlify site from `netlify.toml` with base directory `client`.
+- [ ] **Owner** Set Netlify `VITE_API_BASE_URL` to `https://<render-service>.onrender.com/api/v1` and `VITE_GOOGLE_CLIENT_ID` to the public Google Web client ID; redeploy after changing either value.
+- [ ] **Owner** Set Render `FRONTEND_URL` and `ALLOWED_ORIGINS` to the exact HTTPS Netlify site origin (no trailing slash). Set the same Google client ID in Render as `GOOGLE_CLIENT_ID`.
+- [ ] **Owner** The default Netlify and Render hostnames are cross-site. Keep `COOKIE_DOMAIN` unset and use `COOKIE_SAMESITE=none` for browser cookie testing; some browsers block third-party cookies. A custom frontend/API pair on sibling subdomains is more reliable; use `COOKIE_SAMESITE=lax` and the shared parent `COOKIE_DOMAIN` there.
+- [ ] **Owner** Select exactly one production email provider (`resend` with `EMAIL_API_KEY`, or `uniflow` with `UNIFLOW_API_KEY`), and configure `EMAIL_FROM` plus any provider-specific values.
 - [ ] **Owner** Run the DB e2e suite against a scratch MongoDB and get it green (`docs/STATUS.md`).
 - [ ] **Owner** Create Atlas cluster, DB user (least privilege, own database only), IP allow-list. Copy URI → `MONGODB_URI` (platform secret store, never git).
 - [ ] **Owner** Google OAuth Web client with your production origin; set `GOOGLE_CLIENT_ID`.
@@ -11,6 +16,7 @@ Tick each item yourself before go-live. "Code" = implemented in this repo (code-
 - [ ] **Owner** `FRONTEND_URL` and `ALLOWED_ORIGINS` set to exact `https://` origins (no wildcards).
 - [ ] **Owner** Same-site custom domains for web + API (or `COOKIE_SAMESITE=none` and accept the trade-off).
 - [ ] **Owner** Build indexes once (`AUTO_INDEX=true` first boot), then unset. Confirm unique indexes on `users.email`, `users.googleSubject`, `listings.slug`, `booking_nights(listingId,night)`.
+- [ ] **Owner** On the first Render boot only, set `AUTO_INDEX=true`, wait for indexes to build, then remove/disable it and verify the service is healthy.
 - [ ] **Owner** Create the first superadmin directly in the database (no API route exists for this by design).
 - [ ] **Owner** Decide `LISTING_REQUIRES_APPROVAL` (true recommended while you build trust) and whether edits to approved listings should be re-moderated.
 - [ ] **Owner** Never run the seed against production (it refuses `NODE_ENV=production` and `mongodb+srv` URIs; keep it that way).

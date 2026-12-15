@@ -10,7 +10,7 @@ NestJS 11 + TypeScript (strict) + MongoDB (Mongoose) REST API for the EldoSpaces
 ```bash
 cp .env.example .env          # fill MONGODB_URI at minimum
 npm ci
-npm run start:dev             # http://localhost:3000/api/v1  (Swagger: /api/v1/docs, non-production only)
+npm run start:dev             # http://localhost:4000/api/v1  (Swagger: /api/v1/docs, non-production only)
 ```
 
 Requirements: Node 22+, a MongoDB 6+ (Atlas free tier is fine; a local `mongod` works too).
